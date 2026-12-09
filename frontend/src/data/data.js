@@ -1,5 +1,5 @@
 export const branchSemMap = {
-  "CSE": [1, 2, 3, 4],
+  "CSE": [1, 2, 3, 4, 5],
   "ECE": [1, 2, 3, 4],
   "IT": [1, 2, 3, 4],
   "Mathematics and Computing (M&C)": [1, 2, 3, 4],
@@ -12,6 +12,7 @@ export const semIdMap = {
   
   "CSE-3": "1mfEfqFWJ3NkeYmdjM1-YED0GZ9q3Qvt2",
   "CSE-4": "1A9FLeKbVnJXS3W5h9iUi2s6tvxqQdC84",
+  "CSE-5": "1U6Um9nOJgWjdZeoifOPr0eBki1rwkVvU",
   
   "ECE-3": "13XNlX0YAwTKc_LC-jregRn56-VMS3O6g",
   "ECE-4": "1fCCMB2vHFB7-rqpz9gDu9SeAVbnCfjeP",
