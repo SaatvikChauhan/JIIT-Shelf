@@ -64,7 +64,7 @@ const SGEstimator = () => {
       if (controller.signal.aborted) return;
       let parsed = res.data.map((item) => parseSubjectName(item.name));
 
-      parsed = parsed.filter((sub) => !sub.title.toLowerCase().includes("lab"));
+      parsed = parsed.filter((sub) => !/lab|audit/i.test(sub.title));
       setSemester(String(sem));
       setSubjects(parsed);
     } catch (err) {
@@ -358,7 +358,7 @@ const SGEstimator = () => {
                       ➤ Lab subjects are excluded from this tool because their
                       grading is heavily TA-based (60/100), and with only 40
                       marks available to estimate from, the predictions become
-                      highly unreliable.
+                      highly unreliable. Subjects with "audit" in their name are also excluded.
                     </p>
                   </div>
                 )}
