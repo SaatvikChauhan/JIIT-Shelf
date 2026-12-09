@@ -358,7 +358,7 @@ const SGEstimator = () => {
                       ➤ Lab subjects are excluded from this tool because their
                       grading is heavily TA-based (60/100), and with only 40
                       marks available to estimate from, the predictions become
-                      highly unreliable. Subjects with "audit" in their name are also excluded.
+                      highly unreliable. Audit subjects are also excluded.
                     </p>
                   </div>
                 )}
