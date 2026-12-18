@@ -7,6 +7,7 @@ import Material from "./pages/Material";
 import SGEstimator from "./pages/SGEstimator";
 import ChatPage from "./pages/ChatPage";
 import Navbar from "./components/Navbar";
+import Snowfall from "./components/Snowfall.jsx";
 import Footer from "./components/Footer.jsx";
 import ReportBug from "./pages/ReportBug.jsx";
 import Stats from "./pages/Stats.jsx";
@@ -19,6 +20,15 @@ import { readStorage, writeStorage } from "./lib/storage.js";
 
 export default function App() {
   const [theme, setTheme] = useState(() => readStorage("theme") === "light" ? "light" : "dark");
+  const [snowEnabled, setSnowEnabled] = useState(() => {
+    const saved = readStorage("holidaySnow");
+    return saved === null ? !window.matchMedia("(prefers-reduced-motion: reduce)").matches : saved === "true";
+  });
+  const toggleSnow = () => {
+    const next = !snowEnabled;
+    setSnowEnabled(next);
+    writeStorage("holidaySnow", String(next));
+  };
   const location = useLocation();
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -41,7 +51,8 @@ export default function App() {
       success: { iconTheme: { primary: "#6366f1", secondary: "#fff" } },
       error: { iconTheme: { primary: "#ef4444", secondary: "#fff" } },
     }} />
-    <Navbar theme={theme} onToggleTheme={() => setTheme((value) => value === "dark" ? "light" : "dark")} />
+    {snowEnabled && <Snowfall />}
+    <Navbar snowEnabled={snowEnabled} onToggleSnow={toggleSnow} theme={theme} onToggleTheme={() => setTheme((value) => value === "dark" ? "light" : "dark")} />
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/subjects/:branch/:sem" element={<Subjects />} />

@@ -9,7 +9,7 @@ export default function Navbar(props) {
   return <NavbarContent key={location.pathname} {...props} />;
 }
 
-function NavbarContent({ theme, onToggleTheme }) {
+function NavbarContent({ theme, onToggleTheme, snowEnabled, onToggleSnow }) {
   const [showTools, setShowTools] = useState(false);
   const [community, setCommunity] = useState(false);
   const closeCommunity = useCallback(() => setCommunity(false), []);
@@ -44,6 +44,7 @@ function NavbarContent({ theme, onToggleTheme }) {
         </div>
       </nav>
       <div className="nav-utilities">
+        <button type="button" className="snow-toggle" aria-label="Snow effect" aria-pressed={snowEnabled} title={snowEnabled ? "Turn snow off" : "Turn snow on"} onClick={onToggleSnow}><span aria-hidden="true">&#127876;</span></button>
         <Link to="/stats" className="stats-nav-button" aria-label="Stats for nerds" title="Stats for nerds"><ChartNoAxesCombined size={19} aria-hidden="true" /></Link>
         <a className="codeshelf-nav-link" href="https://codeshelf.space" target="_blank" rel="noopener noreferrer" aria-label="Visit CodeShelf (opens in a new tab)" title="CodeShelf"><img src="/codeshelf-512.png" alt="" width="34" height="34" /></a>
         <button className="theme-switch" role="switch" aria-checked={theme === "dark"} onClick={onToggleTheme} aria-label="Dark theme">

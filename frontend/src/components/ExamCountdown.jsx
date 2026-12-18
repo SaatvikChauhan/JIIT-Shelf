@@ -20,7 +20,7 @@ const ExamCountdown = () => {
   return (
     <div id="ecw">
       <Clock className="ecw-icon" />
-      <h2 className="ecw-heading">{time.status === "completed" ? "Exams completed" : time.status === "active" ? `${time.exam} — Exam Time!` : `${time.exam} begins in`}</h2>
+      <h2 className="ecw-heading">{time.status === "completed" ? "Merry Christmas!" : time.status === "active" ? `${time.exam} — Exam Time!` : `${time.exam} begins in`}</h2>
       <div id="timer">
         {["Days", "Hours", "Minutes", "Seconds"].map((label, i) => {
           const values = [time.days, time.hours, time.minutes, time.seconds];

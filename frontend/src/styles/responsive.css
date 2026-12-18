@@ -1052,3 +1052,15 @@
 .codeshelf-prize strong { display:block; font:600 28px/1.2 "Space Grotesk",sans-serif; }
 .codeshelf-prize span { display:block; margin-top:3px; color:var(--muted); font-size:12px; }
 .codeshelf-contest-cta { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:12px; text-align:center; font-size:13px; }
+.snow-toggle { display:grid; place-items:center; flex-shrink:0; width:34px; height:36px; padding:0; border:1px solid transparent; border-radius:9px; background:transparent; font-size:21px; line-height:1; }
+.snow-toggle[aria-pressed="true"] { border-color:var(--border); }
+.snow-toggle[aria-pressed="false"] span { filter:grayscale(1); opacity:.6; }
+.snow-toggle:hover { border-color:var(--border-strong); }
+.holiday-snow { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:40; contain:strict; }
+.holiday-snow span { position:absolute; top:-12px; width:var(--snow-size); height:var(--snow-size); border-radius:50%; background:#e4e9ff; opacity:var(--snow-opacity); animation-name:holiday-snowfall; animation-timing-function:linear; animation-iteration-count:infinite; }
+.holiday-snow span:nth-child(5n) { filter:blur(1px); }
+:root[data-theme="light"] .holiday-snow span { background:#8188b9; }
+@keyframes holiday-snowfall { from { transform:translate3d(0,-12px,0); } to { transform:translate3d(var(--snow-drift),calc(100dvh + 24px),0); } }
+@media (max-width:700px) { .holiday-snow span:nth-child(n+21) { display:none; } }
+@media (max-width:430px) { #navbar { padding-inline:12px; column-gap:8px; } #navbar>.brand { font-size:20px; } .nav-utilities { gap:2px; } .snow-toggle,.stats-nav-button { width:28px; } .codeshelf-nav-link { width:30px; height:30px; } .codeshelf-nav-link img { width:26px; height:26px; } }
+@media (prefers-reduced-motion:reduce) { .holiday-snow { display:none; } .holiday-snow span { animation:none; } }
